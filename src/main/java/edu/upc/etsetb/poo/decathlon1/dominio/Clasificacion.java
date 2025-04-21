@@ -20,7 +20,9 @@ public class Clasificacion {
      * que devolverá el método toString().
      */
     public Clasificacion(int numAtletas) {
-        throw new UnsupportedOperationException("Clasificacion::Clasificacion(...) NO se ha implementado");
+        
+        this.numAtletas = numAtletas;
+        this.atletas = new LinkedList<>();
     }
 
     /**
@@ -35,7 +37,16 @@ public class Clasificacion {
      * @param a El atleta añadir a la clasificación
      */
     public void anyadirAClasificacion(Atleta a) {
-        throw new UnsupportedOperationException("Clasificacion::anyadirAClasificacion(...) NO se ha implementado");
+        
+        int i = 0;
+        while (i < atletas.size() && atletas.get(i).getPuntos() >= a.getPuntos()){
+            i++;
+        }
+        atletas.add(i, a);
+        
+        if(atletas.size() > numAtletas){
+            atletas.removeLast();
+        }
     }
 
     /**
@@ -52,7 +63,14 @@ public class Clasificacion {
      */
     @Override
     public String toString() {
-        throw new UnsupportedOperationException("Clasificacion::toString(...) NO se ha implementado");
+        
+        StringBuilder sb = new StringBuilder();
+        int pos = 1;
+        for(Atleta a: atletas){
+            sb.append(pos).append(" ").append(a.getNacionalidad()).append(" ").append(a.getNombre()).append("\n");
+            pos++;
+        }
+        return sb.toString();
     }
 
 }

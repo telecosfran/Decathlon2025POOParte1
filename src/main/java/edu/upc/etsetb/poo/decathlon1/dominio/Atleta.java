@@ -2,7 +2,7 @@ package edu.upc.etsetb.poo.decathlon1.dominio;
 
 /**
  * Clase para gestionar la información de un atleta
- * 
+ *
  */
 public class Atleta {
 
@@ -20,7 +20,11 @@ public class Atleta {
      * @param numInscripcion Número de inscripción.
      */
     public Atleta(String nombre, String nacionalidad, int numInscripcion) {
-        throw new UnsupportedOperationException("Atleta::Atleta(...) NO se ha implementado");
+        this.nombre = nombre;
+        this.nacionalidad = nacionalidad;
+        this.numInscripcion = numInscripcion;
+        this.marcas = new MarcaEnEvento[MarcaEnEvento.NUM_EVENTOS];
+        this.puntos = 0;
     }
 
     /**
@@ -29,7 +33,7 @@ public class Atleta {
      * @return Devuelve el número de inscripción.
      */
     public int getNumInscripcion() {
-        throw new UnsupportedOperationException("Atleta::getNumInscripcion(...) NO se ha implementado");
+        return this.numInscripcion;
     }
 
     /**
@@ -38,7 +42,7 @@ public class Atleta {
      * @return Devuelve el nombre del atleta.
      */
     public String getNombre() {
-        throw new UnsupportedOperationException("Atleta::getNombre(...) NO se ha implementado");
+        return this.nombre;
     }
 
     /**
@@ -47,18 +51,18 @@ public class Atleta {
      * @return Devuelve la nacionalidad del atleta.
      */
     public String getNacionalidad() {
-        throw new UnsupportedOperationException("Atleta::getNacionalidad(...) NO se ha implementado");
+        return this.nacionalidad;
     }
 
     /**
      * Método getter. Devuelve la suma de los puntos obtenidos por el atleta en
      * las diferentes pruebas en las que ha participado.
      *
-     * @return Devuelve la suma de los puntos obtenidos por el atleta (el valor 
+     * @return Devuelve la suma de los puntos obtenidos por el atleta (el valor
      * del atributo puntos).
      */
     public int getPuntos() {
-        throw new UnsupportedOperationException("Atleta::getPuntos(...) NO se ha implementado");
+        return this.puntos;
     }
 
     /**
@@ -71,14 +75,23 @@ public class Atleta {
      */
     public void anyadirMarcaEnEvento(int evento, double marca) {
         // https://en.wikipedia.org/wiki/Decathlon#Benchmarks
-        throw new UnsupportedOperationException("Atleta::anyadirMarcaEnEvento(...) NO se ha implementado");
+        MarcaEnEvento nuevaMarca = new MarcaEnEvento(evento, marca);
+        nuevaMarca.calcularPuntosEvento();
+        marcas[evento] = nuevaMarca;
+        calcularPuntos();
     }
 
     /**
      * Recalcula los puntos totales obtendos por el atleta hasta el momento.
      */
     public void calcularPuntos() {
-       throw new UnsupportedOperationException("Atleta::calcularPuntos(...) NO se ha implementado");
+        int suma = 0;
+        for (MarcaEnEvento marca : marcas) {
+            if (marca != null) {
+                suma += marca.getPuntos();
+            }
+        }
+        this.puntos = suma;
     }
 
     /**
@@ -89,17 +102,29 @@ public class Atleta {
      * Número de inscripción: 1<br>
      * Nombre: Pepe Pérez<br>
      * Nacionalidad:ES<br>
-     * 100 metros lisos:     marca=11.278 segundos, puntos=800<br>
-     * Salto de longitud:    marca=694.0 centimetros, puntos=799<br>
-     * Lanzamiento de peso:  marca=15.16 metros, puntos=800<br>
-     * Salto de altura:      marca=199.0 centimetros, puntos=794<br>
-     * 400 metros lisos:     marca=50.32 segundos, puntos=800<br>
+     * 100 metros lisos: marca=11.278 segundos, puntos=800<br>
+     * Salto de longitud: marca=694.0 centimetros, puntos=799<br>
+     * Lanzamiento de peso: marca=15.16 metros, puntos=800<br>
+     * Salto de altura: marca=199.0 centimetros, puntos=794<br>
+     * 400 metros lisos: marca=50.32 segundos, puntos=800<br>
      * <br>
      * Puntos totales: 3993<br>
-     * 
+     *
      */
     @Override
     public String toString() {
-        throw new UnsupportedOperationException("Atleta::toString(...) NO se ha implementado");
+        StringBuilder sb = new StringBuilder();
+        sb.append("Número de inscripción: ").append(this.numInscripcion).append("\n");
+        sb.append("Nombre: ").append(this.nombre).append("\n");
+        sb.append("Nacionalidad:").append(this.nacionalidad).append("\n");
+
+        for (int i = 0; i < MarcaEnEvento.NUM_EVENTOS; i++) {
+            if (this.marcas[i] != null) {
+                sb.append(this.marcas[i].toString()).append("\n");
+            }
+        }
+
+        sb.append("\nPuntos totales: ").append(this.puntos).append("\n");
+        return sb.toString();
     }
 }

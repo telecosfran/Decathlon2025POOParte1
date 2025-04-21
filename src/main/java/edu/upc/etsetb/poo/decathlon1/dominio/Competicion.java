@@ -19,7 +19,10 @@ public class Competicion {
      * @param lugar Lugar.
      */
     public Competicion(String nombre, String fecha, String lugar) {
-        throw new UnsupportedOperationException("Competicion::Competicion(...) NO se ha implementado");
+
+        this.nombre = nombre;
+        this.fecha = fecha;
+        this.lugar = lugar;
     }
 
     /**
@@ -28,7 +31,8 @@ public class Competicion {
      * @return Devuelve el número de inscritos.
      */
     public int getNumInscritos() {
-        throw new UnsupportedOperationException("Competicion::getNumInscritos(...) NO se ha implementado");
+
+        return this.numInscritos;
     }
 
     /**
@@ -37,21 +41,28 @@ public class Competicion {
      * @return Devuelve el siguiente número de Inscripción.
      */
     public int obtenerSiguienteNumInscripcion() {
-        throw new UnsupportedOperationException("Competicion::obtenerSiguienteNumInscripcion(...) NO se ha implementado");
+
+        this.numInscritos++;
+        return this.numInscritos;
     }
 
     /**
      * Método toString() de la clase.
      *
-     * @return String con la información de la competición; a continuación 
-     * se muestra un ejemplo:<br>
-     * Nombre de la competición: Valencia2022
-     * Fecha de celebración: 20220329
+     * @return String con la información de la competición; a continuación se
+     * muestra un ejemplo:<br>
+     * Nombre de la competición: Valencia2022 Fecha de celebración: 20220329
      * Número de atletas inscritos: 60
      */
     @Override
     public String toString() {
-        throw new UnsupportedOperationException("Competicion::toString(...) NO se ha implementado");
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("Nombre de la competición: ").append(this.nombre).append("\n");
+        sb.append("Fecha de celebración: ").append(this.fecha).append("\n");
+        sb.append("Lugar de competición: ").append(this.lugar).append("\n");
+        sb.append("Número de atletas inscritos: ").append(this.numInscritos);
+        return sb.toString();
     }
 
 }
