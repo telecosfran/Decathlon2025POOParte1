@@ -67,7 +67,8 @@ public class Clasificacion {
         StringBuilder sb = new StringBuilder();
         int pos = 1;
         for(Atleta a: atletas){
-            sb.append(pos).append(" ").append(a.getNacionalidad()).append(" ").append(a.getNombre()).append("\n");
+            sb.append(pos).append(" ").append(a.getNacionalidad()).append(" ")
+            .append(a.getNombre()).append("\n");
             pos++;
         }
         return sb.toString();

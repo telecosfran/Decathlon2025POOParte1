@@ -210,10 +210,12 @@ public class MarcaEnEvento {
         }
 
         String unidad = getUnidadMarcaEnEvento(evento);
-        // Formatear la marca asegurándose de que el separador decimal sea un punto
-        String marcaFormateada = String.format("%.1f", marca).replace(",", ".");
 
-        return String.format("%-21s marca=%s %s, puntos=%d",
-                nombreEvento + ":", marcaFormateada, unidad, puntos);
+            StringBuilder sb = new StringBuilder();
+            sb.append(String.format("%-21s", nombreEvento + ":"));
+            sb.append(" marca=").append(marca).append(" ").append(unidad)
+            .append(", puntos=").append(puntos);
+
+            return sb.toString();
     }
 }

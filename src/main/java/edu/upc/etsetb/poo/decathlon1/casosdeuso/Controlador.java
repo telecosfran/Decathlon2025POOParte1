@@ -2,8 +2,10 @@ package edu.upc.etsetb.poo.decathlon1.casosdeuso;
 
 import edu.upc.etsetb.poo.decathlon1.dominio.Atleta;
 import edu.upc.etsetb.poo.decathlon1.dominio.Clasificacion;
+import edu.upc.etsetb.poo.decathlon1.dominio.MarcaEnEvento;
 import edu.upc.etsetb.poo.decathlon1.dominio.Competicion;
 import edu.upc.etsetb.poo.decathlon1.iu.InterficieUsuario;
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -59,13 +61,22 @@ public class Controlador {
      * @param lugar Lugar donde se celebra.
      * @param iu la interficie de usuario.
      * @param inicializa indica si se quiere que el controlador invoque al
-     * método Controlador::inicializaConAtletasYMarcasIniciales() para inscribir
+     * método Controlador:inicializaConAtletasYMarcasIniciales() para inscribir
      * atletas y añadir sus marcas, o no (en este último caso no se inscribirían
      * atletas ni se añadiría ninguna marca)
      */
     public Controlador(String nombre, String fecha,
             String lugar, InterficieUsuario iu, boolean inicializa) {
-        throw new UnsupportedOperationException("Controlador::Controlador(...) NO se ha implementado");
+        
+        this.competicion = new Competicion(nombre, fecha, lugar);
+        this.iu = iu;
+        this.atletas = new HashMap<>();
+        this.clasificacion = null;
+        
+        if(inicializa){
+            
+             inicializaConAtletasYMarcasIniciales();
+        }
     }
 
     /**
@@ -75,7 +86,10 @@ public class Controlador {
      * @param nacionalidad Nacionalidad del Atleta.
      */
     public void inscribirAtleta(String nombre, String nacionalidad) {
-        throw new UnsupportedOperationException("Controlador::inscribirAtleta(...) NO se ha implementado");
+        
+        int numInscripcion = competicion.obtenerSiguienteNumInscripcion();
+        Atleta atleta = new Atleta(nombre, nacionalidad, numInscripcion);
+        atletas.put(numInscripcion, atleta);
     }
 
     /**
@@ -84,7 +98,8 @@ public class Controlador {
      * @return Devuelve un String con los datos de la competición.
      */
     public String getInfoCompeticion() {
-        throw new UnsupportedOperationException("Controlador::getInfoCompeticion(...) NO se ha implementado");
+        
+        return competicion.toString();
     }
 
     /**
@@ -93,7 +108,8 @@ public class Controlador {
      * @return Devuelve el número de inscritos en la competición.
      */
     public int getNumInscritosEnCompeticion() {
-        throw new UnsupportedOperationException("Controlador::getNumInscritosEnCompeticion(...) NO se ha implementado");
+        
+        return competicion.getNumInscritos();
     }
 
     /**
@@ -108,7 +124,13 @@ public class Controlador {
      * devuelve el String InterficieUsuario.NUM_INSCRIPCION_ERRONEO_STR
      */
     public String getInfoAtleta(int numInscripcion) {
-        throw new UnsupportedOperationException("Controlador::getInfoAtleta(...) NO se ha implementado");
+        
+        Atleta atleta = atletas.get(numInscripcion);
+        if (atleta != null) {
+            return atleta.toString();
+        } else {
+            return InterficieUsuario.NUM_INSCRIPCION_ERRONEO_STR;
+        }
     }
 
     /**
@@ -134,7 +156,22 @@ public class Controlador {
      * 1 a MarcaEnEvento.NUM_EVENTOS);
      */
     public int anyadirMarcaEnEventoDeUnAtleta(int numInscripcion, int evento, double marca) {
-        throw new UnsupportedOperationException("Controlador::anyadirMarcaEnEventoDeUnAtleta(...) NO se ha implementado");
+        
+        if (atletas.isEmpty()) {
+        return NO_ATLETAS_INSCRITOS;
+        }
+
+        Atleta atleta = atletas.get(numInscripcion);
+        if (atleta == null) {
+            return NUM_INSCRIPCION_ERRONEO;
+        }
+
+        if (evento < 0 || evento >= MarcaEnEvento.NUM_EVENTOS) {
+            return TIPO_DE_EVENTO_ERRONEO;
+        }
+
+        atleta.anyadirMarcaEnEvento(evento, marca);
+        return RESULTADO_OK;
     }
 
     /**
@@ -155,7 +192,21 @@ public class Controlador {
      * pasado no es correcto
      */
     public String getClasificacion(int numAtletas) {
-        throw new UnsupportedOperationException("Controlador::anyadirMarcaEnEventoDeUnAtleta(...) NO se ha implementado");
+        
+        if (atletas.isEmpty()) {
+        return InterficieUsuario.NO_ATLETAS_INSCRITOS_STR;
+        }
+
+        if (numAtletas < 1 || numAtletas > atletas.size()) {
+            return InterficieUsuario.NUM_ATLETAS_ERRONEO_STR;
+        }
+
+        clasificacion = new Clasificacion(numAtletas);
+        for (Atleta atleta : atletas.values()) {
+            clasificacion.anyadirAClasificacion(atleta);
+        }
+
+        return clasificacion.toString();
     }
 
     /**
